@@ -15,7 +15,9 @@ const text = {
 };
 const $ = (id) => document.getElementById(id);
 const two = ([fr, en]) => `<span lang="fr">${fr}</span><span lang="en">${en}</span>`;
-const say = (key) => { $('say').innerHTML = two(text[key]); };
+// Restart a CSS animation class, even if it is already on the element.
+const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+const say = (key) => { $('say').innerHTML = two(text[key]); replay($('say'), 'pop'); };
 const targets = document.querySelectorAll('.shop .t');
 let found = new Set();
 
@@ -25,15 +27,48 @@ function mark(id) {
   const [fr, en, sevFr, sevEn] = bugs[id];
   $('log').insertAdjacentHTML('beforeend', `<li><b>${two([sevFr, sevEn])}</b> ${two([fr, en])}</li>`);
   $('n').textContent = found.size;
+  replay($('n').parentElement, 'bump');
   if (found.size === 5) { $('shop').classList.add('done'); $('show').hidden = true; $('again').hidden = false; }
 }
+
+// Confetti in the site's colours, bursting from where the stamp lands.
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const { left, top, width, height } = $('shop').getBoundingClientRect();
+  const colors = ['#ffd84d', '#cf2340', '#17414b', '#2f7f92', '#3c8a5c'];
+  const layer = document.createElement('div');
+  layer.className = 'confetti';
+  for (let i = 0; i < 80; i++) {
+    const p = document.createElement('i');
+    p.style.cssText = `left:${left + width / 2}px;top:${top + height * 0.44}px;background:${colors[i % colors.length]}`;
+    layer.append(p);
+    const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.6; // mostly upwards
+    const v = 150 + Math.random() * 300;
+    const x = Math.cos(a) * v, y = Math.sin(a) * v, r = (Math.random() - 0.5) * 1440;
+    p.animate([
+      { transform: 'translate(0, 0)', opacity: 1, easing: 'cubic-bezier(.15,.7,.3,1)' },
+      { transform: `translate(${x}px, ${y}px) rotate(${r / 3}deg)`, opacity: 1, offset: 0.3, easing: 'cubic-bezier(.5,0,.9,.6)' },
+      { transform: `translate(${x * 1.4}px, ${y + 500}px) rotate(${r}deg)`, opacity: 0 },
+    ], { duration: 1800 + Math.random() * 900, fill: 'forwards' });
+  }
+  document.body.append(layer);
+  setTimeout(() => layer.remove(), 3000);
+}
+
+// A real win (not "Show the bugs"): the stamp lands, the shop takes the hit, confetti flies.
+function win() {
+  say('win');
+  $('shop').classList.add('won');
+  setTimeout(confetti, 250);
+}
+
 targets.forEach((el) => el.addEventListener('click', () => {
   if (found.size === 5) return;
   const id = el.dataset.b;
   if (!id) return say('ok');
   if (found.has(id)) return;
   mark(id);
-  say(found.size === 5 ? 'win' : 'found');
+  if (found.size === 5) win(); else say('found');
 }));
 $('show').addEventListener('click', () => {
   Object.keys(bugs).filter((id) => !found.has(id)).forEach(mark);
@@ -44,7 +79,7 @@ $('again').addEventListener('click', () => {
   found = new Set();
   targets.forEach((el) => el.classList.remove('hit'));
   $('log').innerHTML = ''; $('n').textContent = 0;
-  $('shop').classList.remove('done'); $('show').hidden = false; $('again').hidden = true;
+  $('shop').classList.remove('done', 'won'); $('show').hidden = false; $('again').hidden = true;
   say('start'); targets[0].focus();
 });
 
