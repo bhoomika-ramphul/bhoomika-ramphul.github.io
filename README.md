@@ -61,7 +61,7 @@ $ npx test bhoomika
 
 ## Featured project
 
-[![online-shop-qa](https://img.shields.io/badge/🛒_See_the_project-online--shop--qa-2EA44F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bhoomikasookaul/online-shop-qa)
+[![online-shop-qa](https://img.shields.io/badge/🛒_See_the_project-online--shop--qa-2EA44F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bhoomika-ramphul/online-shop-qa)
 
 I tested a demo online shop from start to finish: test plan, 22 test cases, bug reports and automated tests with Playwright.
 
