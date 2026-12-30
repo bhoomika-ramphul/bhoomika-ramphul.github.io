@@ -8,6 +8,8 @@
 ![Location](https://img.shields.io/badge/location-Bordeaux_area-2A5560?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-open_to_work-2EA44F?style=for-the-badge)
 
+[![Portfolio](https://img.shields.io/badge/🌐_Visit_my_portfolio-can_you_find_the_5_bugs%3F-CF2340?style=for-the-badge)](https://bhoomika-ramphul.github.io/)
+
 </div>
 
 ## Test report: is Bhoomika a good QA engineer?
@@ -28,13 +30,13 @@ $ npx test bhoomika
 
 ## The open bug
 
-| BUG-001 | Bhoomika is not on your team yet |
-| :-- | :-- |
-| **Severity** | Critical |
-| **Steps to reproduce** | 1. Look at your QA team. 2. Look for Bhoomika. |
-| **Expected result** | She is there, catching bugs before each release |
-| **Actual result** | She is here, writing this README |
-| **How to fix it** | [Send her a message](https://www.linkedin.com/in/bhoomika-ramphul/) ✅ |
+| BUG-001                | Bhoomika is not on your team yet                                       |
+| :--------------------- | :--------------------------------------------------------------------- |
+| **Severity**           | Critical                                                               |
+| **Steps to reproduce** | 1. Look at your QA team. 2. Look for Bhoomika.                         |
+| **Expected result**    | She is there, catching bugs before each release                        |
+| **Actual result**      | She is here, writing this README                                       |
+| **How to fix it**      | [Send her a message](https://www.linkedin.com/in/bhoomika-ramphul/) ✅ |
 
 ## My toolbox
 
@@ -83,5 +85,6 @@ Ingénieure QA logiciel en région bordelaise, avec plus de 13 ans d'expérience
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-write_to_me-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/bhoomika-ramphul/)
 [![Email](https://img.shields.io/badge/Email-say_hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:bhoomikasookaul@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-visit_my_site-CF2340?style=for-the-badge)](https://bhoomika-ramphul.github.io/)
 
 </div>
