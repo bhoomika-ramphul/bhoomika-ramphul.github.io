@@ -14,7 +14,6 @@ const i18n = {
     "nav.project": "Project",
     "nav.experience": "Experience",
     "nav.switch": "Français",
-    "nav.switchShort": "FR",
 
     "hero.title": "I find the bugs before your users do.",
     "hero.role": "Software QA Engineer, Bordeaux, France",

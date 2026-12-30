@@ -36,13 +36,15 @@ header{display:flex;justify-content:space-between;align-items:center;gap:1rem;pa
 .name:hover .mark{transform:rotate(-8deg) scale(1.06)}
 .name:hover .ring{stroke-dashoffset:200}
 nav,.menu{display:flex;align-items:center;gap:1.4rem}
-.lang .short,.burger{display:none}
+.burger{display:none}
+/* language button: the flag of the language you switch to (inline SVG, since Windows has no flag emoji) */
+.flag{width:1.5em;height:1em;flex:none;border-radius:3px;box-shadow:0 0 0 1px rgb(15 45 53/.25)}
+html[data-l=fr] .flag-fr,html[data-l=en] .flag-en{display:none}
 /* phones: the links fold into a menu behind the burger button (see main.js) */
 @media(max-width:560px){
   header{position:relative}
   nav{gap:.5rem}
   .lang .full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .lang .short{display:inline}
   .burger{display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--ink);background:none;border:2px solid var(--petrol);border-radius:6px;cursor:pointer}
   .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease),background-color .2s}
   .burger span{position:relative}
@@ -60,7 +62,7 @@ nav,.menu{display:flex;align-items:center;gap:1.4rem}
   .open .menu a:nth-child(2){animation-delay:.05s}
   .open .menu a:nth-child(3){animation-delay:.1s}
 }
-.lang{font:inherit;font-weight:700;color:var(--ink);background:none;border:2px solid var(--petrol);border-radius:6px;padding:.3rem .8rem;cursor:pointer;min-height:44px;transition:background-color .2s}
+.lang{display:inline-flex;align-items:center;gap:.5rem;font:inherit;font-weight:700;color:var(--ink);background:none;border:2px solid var(--petrol);border-radius:6px;padding:.3rem .8rem;cursor:pointer;min-height:44px;transition:background-color .2s}
 .lang:hover{background:var(--marker)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(2rem,5vw,4.5rem);align-items:start;padding-block:clamp(1rem,3vw,2.5rem) clamp(4rem,8vw,6.5rem)}
 .hero h1{font-size:clamp(2.6rem,5.3vw,4.5rem)}
