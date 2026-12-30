@@ -3,19 +3,74 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bhoomika Ramphul, ingénieure QA logiciel</title>
+    <title>Bhoomika Ramphul, ingénieure QA logiciel (Bordeaux)</title>
     <meta
       name="description"
-      content="Ingénieure QA logiciel en région bordelaise. Tests fonctionnels, de régression et d'API REST. Software QA Engineer near Bordeaux, France."
+      content="Bhoomika Ramphul, ingénieure QA logiciel près de Bordeaux : tests fonctionnels, de régression et d'API REST (Postman, Jira, Playwright). Ouverte aux postes QA."
     />
     <meta
+      name="keywords"
+      content="Bhoomika Ramphul, ingénieure QA, testeuse logiciel, QA engineer, software tester, assurance qualité, tests fonctionnels, tests de régression, tests API REST, Postman, Jira, Playwright, Bordeaux, Gironde, emploi QA Bordeaux"
+    />
+    <meta name="author" content="Bhoomika Ramphul" />
+    <link rel="canonical" href="https://bhoomikaramphul.github.io/" />
+
+    <!-- link previews (LinkedIn, WhatsApp, Slack...) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://bhoomikaramphul.github.io/" />
+    <meta property="og:site_name" content="Bhoomika Ramphul" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta
       property="og:title"
-      content="Bhoomika Ramphul, ingénieure QA logiciel"
+      content="Bhoomika Ramphul, ingénieure QA logiciel (Bordeaux)"
     />
     <meta
       property="og:description"
       content="Cette petite boutique contient 5 bugs. Saurez-vous les trouver ?"
     />
+    <meta property="profile:first_name" content="Bhoomika" />
+    <meta property="profile:last_name" content="Ramphul" />
+
+    <!-- tells Google who this page is about (name, job, location, profiles) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Bhoomika Ramphul",
+        "jobTitle": ["Ingénieure QA logiciel", "Software QA Engineer"],
+        "description": "Ingénieure QA logiciel près de Bordeaux, avec plus de 13 ans dans le web et l'IT, dont près de 5 en assurance qualité.",
+        "url": "https://bhoomikaramphul.github.io/",
+        "image": "https://github.com/bhoomikasookaul.png?size=300",
+        "email": "mailto:bhoomikasookaul@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bordeaux",
+          "addressCountry": "FR"
+        },
+        "knowsLanguage": ["fr", "en"],
+        "knowsAbout": [
+          "Tests logiciels",
+          "Assurance qualité",
+          "Tests de régression",
+          "Tests d'API REST",
+          "Postman",
+          "Jira",
+          "Playwright",
+          "Sitecore",
+          "Contentful",
+          "Salesforce"
+        ],
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Université de Limoges" },
+          { "@type": "CollegeOrUniversity", "name": "Université des Mascareignes" }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/bhoomika-ramphul/",
+          "https://github.com/bhoomikasookaul"
+        ]
+      }
+    </script>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317414b'/%3E%3Cellipse cx='16' cy='17' rx='10' ry='8' fill='none' stroke='%23ffd84d' stroke-width='3.5' transform='rotate(-12 16 17)'/%3E%3C/svg%3E"
@@ -40,13 +95,42 @@
   </head>
   <body>
     <header class="wrap">
-      <a class="name" href="#top">Bhoomika Ramphul</a>
+      <a class="name" href="#top">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" />
+          <text x="20.5" y="20">BR</text>
+          <path
+            class="ring"
+            pathLength="100"
+            d="M9 15C13 7 29 6 33 14C37 22 30 32 19 32C9 32 4 25 7 18C9 13 15 10 22 10"
+          />
+        </svg>
+        <span
+          >Bhoomika Ramphul
+          <small data-i18n="nav.role">Ingénieure QA logiciel</small></span
+        >
+      </a>
       <nav aria-label="Menu">
-        <a href="#projet" data-i18n="nav.project">Projet</a>
-        <a href="#parcours" data-i18n="nav.experience">Parcours</a>
-        <a href="#contact">Contact</a>
-        <button class="lang" id="lang" type="button" data-i18n="nav.switch">
-          English
+        <div class="menu" id="menu">
+          <a href="#projet" data-i18n="nav.project">Projet</a>
+          <a href="#parcours" data-i18n="nav.experience">Parcours</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="lang" id="lang" type="button">
+          <span class="full" data-i18n="nav.switch">English</span
+          ><span class="short" data-i18n="nav.switchShort" aria-hidden="true"
+            >EN</span
+          >
+        </button>
+        <button
+          class="burger"
+          id="burger"
+          type="button"
+          aria-label="Menu"
+          aria-controls="menu"
+          aria-expanded="false"
+        >
+          <span></span>
         </button>
       </nav>
     </header>
@@ -83,8 +167,9 @@
             <a
               class="btn alt"
               href="assets/cv/Bhoomika.RAMPHUL-CV_%5Bfr%5D.pdf"
-              download="Bhoomika-Ramphul-CV.pdf"
+              download
               data-i18n="hero.cv"
+              data-i18n-href="cv.file"
               >Télécharger mon CV</a
             >
             <a href="#projet" data-i18n="hero.project">Voir mon projet de test</a>
@@ -411,8 +496,9 @@
           <div class="links">
             <a
               href="assets/cv/Bhoomika.RAMPHUL-CV_%5Bfr%5D.pdf"
-              download="Bhoomika-Ramphul-CV.pdf"
+              download
               data-i18n="contact.cv"
+              data-i18n-href="cv.file"
               >Mon CV</a
             ><a
               href="https://www.linkedin.com/in/bhoomika-ramphul/"

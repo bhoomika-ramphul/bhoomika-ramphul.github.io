@@ -13,8 +13,8 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--petrol);outline-offset:3px;border-radius:4px}
 
 /* links: a highlighter sweeps in from the left and leaves to the right */
-a:not(.btn),.link{background:linear-gradient(var(--marker),var(--marker)) no-repeat 100% 0/0 100%;transition:background-size .35s var(--ease),color .35s var(--ease),text-decoration-color .35s}
-a:not(.btn):hover,a:not(.btn):focus-visible,.link:hover,.link:focus-visible{background-position:0 0;background-size:100% 100%;text-decoration-color:transparent}
+a:not(.btn,.name),.link{background:linear-gradient(var(--marker),var(--marker)) no-repeat 100% 0/0 100%;transition:background-size .35s var(--ease),color .35s var(--ease),text-decoration-color .35s}
+a:not(.btn,.name):hover,a:not(.btn,.name):focus-visible,.link:hover,.link:focus-visible{background-position:0 0;background-size:100% 100%;text-decoration-color:transparent}
 /* little arrows that nudge: ↗ leaves the site, ↓ downloads */
 a[href^="http"]::after,a[download]::after{display:inline-block;margin-left:.3em;transition:transform .25s var(--ease)}
 a[href^="http"]::after{content:"↗";content:"↗"/""}
@@ -24,8 +24,42 @@ a[download]:hover::after{transform:translateY(3px)}
 
 .wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.25rem}
-.name{font-size:1.25rem;text-decoration:none}
-nav{display:flex;align-items:center;gap:1.4rem}
+/* logo: initials in a badge, circled by a pencil ring that draws itself (again on hover) */
+.name{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none}
+.name>span{display:flex;flex-direction:column;font-size:1.2rem;line-height:1.05}
+.name small{margin-top:.25rem;color:var(--soft);font:700 .7rem/1.2 "Atkinson Next",system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.mark{width:44px;height:44px;flex:none;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.mark rect{fill:var(--petrol)}
+.mark text{fill:#fff;font:800 14px "Familjen",system-ui,sans-serif;letter-spacing:-.02em;text-anchor:middle;dominant-baseline:central}
+.mark .ring{fill:none;stroke:var(--marker);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:100;animation:circle .8s .3s var(--ease) backwards;transition:stroke-dashoffset .8s var(--ease)}
+@keyframes circle{from{stroke-dashoffset:100}}
+.name:hover .mark{transform:rotate(-8deg) scale(1.06)}
+.name:hover .ring{stroke-dashoffset:200}
+nav,.menu{display:flex;align-items:center;gap:1.4rem}
+.lang .short,.burger{display:none}
+/* phones: the links fold into a menu behind the burger button (see main.js) */
+@media(max-width:560px){
+  header{position:relative}
+  nav{gap:.5rem}
+  .lang .full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .lang .short{display:inline}
+  .burger{display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--ink);background:none;border:2px solid var(--petrol);border-radius:6px;cursor:pointer}
+  .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease),background-color .2s}
+  .burger span{position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0}
+  .burger span::before{top:-6.5px}
+  .burger span::after{top:6.5px}
+  .open .burger{background:var(--marker)}
+  .open .burger span{background:transparent}
+  .open .burger span::before{transform:translateY(6.5px) rotate(45deg)}
+  .open .burger span::after{transform:translateY(-6.5px) rotate(-45deg)}
+  .menu{position:absolute;top:calc(100% - .4rem);left:0;right:0;z-index:20;flex-direction:column;align-items:stretch;gap:0;padding:.5rem;background:var(--paper);border:2px solid var(--petrol);border-radius:10px;box-shadow:4px 4px 0 var(--petrol);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s}
+  .open .menu{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s var(--ease)}
+  .menu a{padding:.75rem 1rem;border-radius:6px;font:700 1.3rem/1.2 "Familjen",system-ui,sans-serif;text-decoration:none}
+  .open .menu a{animation:pop .3s var(--ease) both}
+  .open .menu a:nth-child(2){animation-delay:.05s}
+  .open .menu a:nth-child(3){animation-delay:.1s}
+}
 .lang{font:inherit;font-weight:700;color:var(--ink);background:none;border:2px solid var(--petrol);border-radius:6px;padding:.3rem .8rem;cursor:pointer;min-height:44px;transition:background-color .2s}
 .lang:hover{background:var(--marker)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(2rem,5vw,4.5rem);align-items:start;padding-block:clamp(1rem,3vw,2.5rem) clamp(4rem,8vw,6.5rem)}
@@ -121,5 +155,6 @@ dt{font-weight:700}dd{margin:0}
 .btn.mail:active{transform:none;box-shadow:none}
 .end .links{display:flex;gap:1.6rem;flex-wrap:wrap}
 @media(max-width:900px){.hero,.proj,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){nav a{display:none}.steps{grid-template-columns:1fr}.job{grid-template-columns:1fr}.goods{padding-inline:.4rem;gap:.1rem}.t{padding-inline:.3rem}.add{margin-inline:.3rem;padding-inline:.4rem;font-size:.875rem}.cart{margin-inline:.5rem}dl{grid-template-columns:1fr;gap:.1rem}dd{margin-bottom:.8rem}.who img{width:84px;height:84px}.btn.mail{padding-inline:1rem}}
+@media(max-width:350px){.name small{display:none}}
+@media(max-width:560px){.mark{width:38px;height:38px}.name>span{font-size:1.05rem}.name small{font-size:.62rem;letter-spacing:.06em}.steps{grid-template-columns:1fr}.job{grid-template-columns:1fr}.goods{padding-inline:.4rem;gap:.1rem}.t{padding-inline:.3rem}.add{margin-inline:.3rem;padding-inline:.4rem;font-size:.875rem}.cart{margin-inline:.5rem}dl{grid-template-columns:1fr;gap:.1rem}dd{margin-bottom:.8rem}.who img{width:84px;height:84px}.btn.mail{padding-inline:1rem}}
 @media(prefers-reduced-motion:reduce){*,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

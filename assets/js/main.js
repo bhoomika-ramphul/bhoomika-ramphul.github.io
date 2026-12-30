@@ -71,6 +71,16 @@ $('again').addEventListener('click', () => {
   say('start'); targets[0].focus();
 });
 
+// Phone menu: the burger opens the nav links; a link, a tap outside or Escape closes it.
+const nav = document.querySelector('nav');
+const setMenu = (open) => { nav.classList.toggle('open', open); $('burger').setAttribute('aria-expanded', open); };
+$('burger').addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+$('menu').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setMenu(false); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); $('burger').focus(); }
+});
+
 // Hide the photo if GitHub can't serve it (it may have failed before this script ran).
 const photo = document.querySelector('.who img');
 if (photo.complete && !photo.naturalWidth) photo.remove();
@@ -78,8 +88,8 @@ else photo.addEventListener('error', () => photo.remove());
 
 // Page text: French is written in index.html, English comes from i18n.js.
 // Keep each element's French so switching back can restore it.
-const french = [...document.querySelectorAll('[data-i18n], [data-i18n-alt], [data-i18n-label]')].map((el) => [el, {
-  text: el.textContent, alt: el.getAttribute('alt'), label: el.getAttribute('aria-label'),
+const french = [...document.querySelectorAll('[data-i18n], [data-i18n-alt], [data-i18n-label], [data-i18n-href]')].map((el) => [el, {
+  text: el.textContent, alt: el.getAttribute('alt'), label: el.getAttribute('aria-label'), href: el.getAttribute('href'),
 }]);
 const frenchTitle = document.title;
 
@@ -90,10 +100,11 @@ function setLang(l) {
     return i18n.en[key] ?? fr;
   };
   for (const [el, fr] of french) {
-    const { i18n: text, i18nAlt: alt, i18nLabel: label } = el.dataset;
+    const { i18n: text, i18nAlt: alt, i18nLabel: label, i18nHref: href } = el.dataset;
     if (text) el.textContent = pick(text, fr.text);
     if (alt) el.alt = pick(alt, fr.alt);
     if (label) el.setAttribute('aria-label', pick(label, fr.label));
+    if (href) el.setAttribute('href', pick(href, fr.href));
   }
   document.title = pick('title', frenchTitle);
   document.documentElement.lang = l;
